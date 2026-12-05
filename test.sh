@@ -26,5 +26,7 @@ check "shout default name" "HOWDY, WORLD!" sh greet.sh --shout
 check "shout custom word" "HI, ADA!" sh greet.sh --shout Ada Hi
 check "shout not first" "--shout, Ada!" sh greet.sh Ada --shout
 check "shout word with percent" "%S, ADA!" sh greet.sh --shout Ada %s
+check "readme example output" "$(sh greet.sh)" \
+  sed -n '/^\$ sh greet\.sh$/{n;p;}' README.md
 
 exit "$failed"
