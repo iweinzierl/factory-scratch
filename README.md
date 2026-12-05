@@ -5,3 +5,10 @@ A scratch repository for end-to-end runs of
 Its issues and pull requests are made by the factory and may be thrown away.
 
 `greet.sh` prints a greeting. Run the tests with `sh test.sh`.
+
+For example, with no arguments it uses the default greeting:
+
+```
+$ sh greet.sh
+Howdy, world!
+```

@@ -1,14 +1,14 @@
 #!/bin/sh
 # greet.sh prints a greeting for the name given as the first argument
 # (default "world"), using the greeting word given as the optional second
-# argument (default "Hello").
+# argument (default "Howdy").
 #
 # Options are only recognised before the name, in any order:
 #   --shout        print the greeting in upper case.
 #   --lang <code>  pick the greeting word by language code:
 #                  en -> Hello, de -> Hallo, es -> Hola, fr -> Bonjour.
 # The word is the second argument if given, else the --lang word, else
-# "Hello". An unknown or missing language code prints an error to stderr
+# "Howdy". An unknown or missing language code prints an error to stderr
 # and exits 1. Arguments after the name are never parsed as options.
 set -eu
 
@@ -44,7 +44,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 name="${1:-world}"
-word="${2:-${langword:-Hello}}"
+word="${2:-${langword:-Howdy}}"
 if [ "$shout" -eq 1 ]; then
   printf '%s, %s!\n' "$word" "$name" | tr '[:lower:]' '[:upper:]'
 else

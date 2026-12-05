@@ -16,16 +16,18 @@ check() {
   fi
 }
 
-check "default name" "Hello, world!" sh greet.sh
-check "given name" "Hello, Ada!" sh greet.sh Ada
+check "default name" "Howdy, world!" sh greet.sh
+check "given name" "Howdy, Ada!" sh greet.sh Ada
 check "custom word" "Hi, Ada!" sh greet.sh Ada Hi
-check "default word" "Hello, Ada!" sh greet.sh Ada
+check "default word" "Howdy, Ada!" sh greet.sh Ada
 check "word with percent" "%s, Ada!" sh greet.sh Ada %s
-check "shout given name" "HELLO, ADA!" sh greet.sh --shout Ada
-check "shout default name" "HELLO, WORLD!" sh greet.sh --shout
+check "shout given name" "HOWDY, ADA!" sh greet.sh --shout Ada
+check "shout default name" "HOWDY, WORLD!" sh greet.sh --shout
 check "shout custom word" "HI, ADA!" sh greet.sh --shout Ada Hi
 check "shout not first" "--shout, Ada!" sh greet.sh Ada --shout
 check "shout word with percent" "%S, ADA!" sh greet.sh --shout Ada %s
+check "readme example output" "$(sh greet.sh)" \
+  sed -n '/^\$ sh greet\.sh$/{n;p;}' README.md
 check "lang en" "Hello, Ada!" sh greet.sh --lang en Ada
 check "lang de" "Hallo, Ada!" sh greet.sh --lang de Ada
 check "lang es" "Hola, Ada!" sh greet.sh --lang es Ada
