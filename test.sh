@@ -18,5 +18,8 @@ check() {
 
 check "default name" "Hello, world!" sh greet.sh
 check "given name" "Hello, Ada!" sh greet.sh Ada
+check "custom word" "Hi, Ada!" sh greet.sh Ada Hi
+check "default word" "Hello, Ada!" sh greet.sh Ada
+check "word with percent" "%s, Ada!" sh greet.sh Ada %s
 
 exit "$failed"
