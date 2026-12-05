@@ -21,5 +21,10 @@ check "given name" "Hello, Ada!" sh greet.sh Ada
 check "custom word" "Hi, Ada!" sh greet.sh Ada Hi
 check "default word" "Hello, Ada!" sh greet.sh Ada
 check "word with percent" "%s, Ada!" sh greet.sh Ada %s
+check "shout given name" "HELLO, ADA!" sh greet.sh --shout Ada
+check "shout default name" "HELLO, WORLD!" sh greet.sh --shout
+check "shout custom word" "HI, ADA!" sh greet.sh --shout Ada Hi
+check "shout not first" "--shout, Ada!" sh greet.sh Ada --shout
+check "shout word with percent" "%S, ADA!" sh greet.sh --shout Ada %s
 
 exit "$failed"
