@@ -1,7 +1,7 @@
 #!/bin/sh
 # greet.sh prints a greeting for the name given as the first argument
 # (default "world"), using the greeting word given as the optional second
-# argument (default "Hello"). If the first argument is exactly "--shout",
+# argument (default "Howdy"). If the first argument is exactly "--shout",
 # it is dropped and the greeting is printed in upper case.
 set -eu
 
@@ -12,7 +12,7 @@ if [ "${1:-}" = "--shout" ]; then
 fi
 
 name="${1:-world}"
-word="${2:-Hello}"
+word="${2:-Howdy}"
 if [ "$shout" -eq 1 ]; then
   printf '%s, %s!\n' "$word" "$name" | tr '[:lower:]' '[:upper:]'
 else
