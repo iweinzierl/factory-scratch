@@ -26,5 +26,20 @@ check "shout default name" "HELLO, WORLD!" sh greet.sh --shout
 check "shout custom word" "HI, ADA!" sh greet.sh --shout Ada Hi
 check "shout not first" "--shout, Ada!" sh greet.sh Ada --shout
 check "shout word with percent" "%S, ADA!" sh greet.sh --shout Ada %s
+check "lang en" "Hello, Ada!" sh greet.sh --lang en Ada
+check "lang de" "Hallo, Ada!" sh greet.sh --lang de Ada
+check "lang es" "Hola, Ada!" sh greet.sh --lang es Ada
+check "lang fr" "Bonjour, Ada!" sh greet.sh --lang fr Ada
+check "lang default name" "Hallo, world!" sh greet.sh --lang de
+check "custom word wins over lang" "Hi, Ada!" sh greet.sh --lang de Ada Hi
+check "shout then lang" "BONJOUR, ADA!" sh greet.sh --shout --lang fr Ada
+check "lang then shout" "BONJOUR, ADA!" sh greet.sh --lang fr --shout Ada
+check "lang unknown code" "greet.sh: unknown language: xx
+exit=1" sh -c 'sh greet.sh --lang xx Ada; echo "exit=$?"'
+check "lang unknown code stderr only" "" sh -c 'sh greet.sh --lang xx Ada 2>/dev/null'
+check "lang missing code" "greet.sh: --lang needs a language code
+exit=1" sh -c 'sh greet.sh --lang; echo "exit=$?"'
+check "lang missing code stderr only" "" sh -c 'sh greet.sh --lang 2>/dev/null'
+check "lang not first" "--lang, Ada!" sh greet.sh Ada --lang
 
 exit "$failed"
