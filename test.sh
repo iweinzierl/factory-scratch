@@ -1,5 +1,6 @@
 #!/bin/sh
-# test.sh runs the tests for greet.sh. It exits non-zero when one fails.
+# test.sh runs the tests for greet.sh and goodbye.sh. It exits non-zero
+# when one fails.
 set -eu
 
 cd "$(dirname "$0")"
@@ -45,5 +46,14 @@ check "lang missing code stderr only" "" sh -c 'sh greet.sh --lang 2>/dev/null'
 check "lang not first" "--lang, Ada!" sh greet.sh Ada --lang
 check "readme author" "Ingo Weinzierl" \
   sed -n '/^## Author$/{n;n;p;}' README.md
+check "goodbye default name" "Goodbye, world!" sh goodbye.sh
+check "goodbye given name" "Goodbye, Ada!" sh goodbye.sh Ada
+check "goodbye name with percent" "Goodbye, %s!" sh goodbye.sh %s
+check "goodbye extra args ignored" "Goodbye, Ada!" sh goodbye.sh Ada Hi
+check "goodbye exit status" "Goodbye, Ada!
+exit=0" sh -c 'sh goodbye.sh Ada; echo "exit=$?"'
+check "goodbye no stderr" "" sh -c 'sh goodbye.sh Ada 2>&1 >/dev/null'
+check "readme goodbye example output" "$(sh goodbye.sh)" \
+  sed -n '/^\$ sh goodbye\.sh$/{n;p;}' README.md
 
 exit "$failed"

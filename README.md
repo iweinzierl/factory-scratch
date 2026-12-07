@@ -13,6 +13,13 @@ $ sh greet.sh
 Howdy, world!
 ```
 
+`goodbye.sh` prints a goodbye message:
+
+```
+$ sh goodbye.sh
+Goodbye, world!
+```
+
 ## Author
 
 Ingo Weinzierl
