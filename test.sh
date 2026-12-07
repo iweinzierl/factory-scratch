@@ -43,5 +43,7 @@ check "lang missing code" "greet.sh: --lang needs a language code
 exit=1" sh -c 'sh greet.sh --lang; echo "exit=$?"'
 check "lang missing code stderr only" "" sh -c 'sh greet.sh --lang 2>/dev/null'
 check "lang not first" "--lang, Ada!" sh greet.sh Ada --lang
+check "readme author" "Ingo Weinzierl" \
+  sed -n '/^## Author$/{n;n;p;}' README.md
 
 exit "$failed"

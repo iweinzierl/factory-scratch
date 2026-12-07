@@ -12,3 +12,7 @@ For example, with no arguments it uses the default greeting:
 $ sh greet.sh
 Howdy, world!
 ```
+
+## Author
+
+Ingo Weinzierl
